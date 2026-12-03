@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Niluuu 💗</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:22px;overflow:hidden;font-family:Arial,sans-serif;background:linear-gradient(135deg,#ffd6e7,#ffe9f1,#f6d9ff);color:#7b2450;text-align:center}
+.card{width:min(100%,430px);padding:34px 22px;border-radius:28px;background:rgba(255,255,255,.9);box-shadow:0 14px 45px #a84d7840;position:relative;z-index:2}
+h1{font-size:clamp(30px,8vw,42px);margin:5px 0 12px}p{font-size:18px;line-height:1.5}.heart{font-size:42px;animation:beat 1s infinite;display:inline-block}
+@keyframes beat{50%{transform:scale(1.2)}}.buttons{display:flex;justify-content:center;gap:14px;margin-top:26px}
+button{border:0;border-radius:999px;padding:13px 28px;font-size:18px;font-weight:bold;cursor:pointer;box-shadow:0 5px 14px #a84d7830}
+#yes{background:#ff5b9a;color:white}#no{background:#f1e5ec;color:#7b2450}#result{display:none}
+video{width:100%;margin-top:18px;border-radius:16px;background:#222}.signature{font-weight:bold;margin-top:18px}
+.float{position:fixed;bottom:-35px;z-index:1;opacity:.7;animation:rise linear forwards;pointer-events:none}
+@keyframes rise{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+</style>
+</head>
+<body>
+<main class="card" id="proposal">
+<div class="heart">💗</div>
+<h1>Hi Niluuu!</h1>
+<p>Lokkhi tore ami onk valobashi hotat kore mayay pore gechi pagol hoye jaitesi din din tor jonno I love you niluuu Umaaaaaah 🫠<br><br>Ar lokkhi niluuu 🙃🫶</p>
+<div class="buttons"><button id="yes" onclick="sayYes()">Yes 💖</button><button id="no" onclick="moveNo()">No 🙈</button></div>
+<p class="signature">Love from Rahul</p>
+</main>
+<main class="card" id="result">
+<div class="heart">💞</div>
+<h1>Thank You, Niluuu!</h1>
+<p>You just made Rahul's day! 💗</p>
+<video id="catVideo" controls playsinline preload="metadata"><source src="cat.mp4" type="video/mp4">Your browser cannot play this video.</video>
+<p class="signature">Tor rahuuu❤️‍🩹</p>
+</main>
+<script>
+function moveNo(){const b=document.getElementById('no');const x=Math.max(0,innerWidth-b.offsetWidth-24),y=Math.max(0,innerHeight-b.offsetHeight-24);b.style.position='fixed';b.style.left=(12+Math.random()*x)+'px';b.style.top=(12+Math.random()*y)+'px'}
+function sayYes(){document.getElementById('proposal').style.display='none';document.getElementById('result').style.display='block';document.getElementById('catVideo').play().catch(()=>{})}
+function makeHeart(){const e=document.createElement('span');e.className='float';e.textContent=['💗','💕','💖','❤️'][Math.floor(Math.random()*4)];e.style.left=Math.random()*100+'vw';e.style.fontSize=(18+Math.random()*22)+'px';e.style.animationDuration=(5+Math.random()*5)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),10500)}
+setInterval(makeHeart,550);
+</script>
+</body>
+</html>
